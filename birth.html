@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🎂</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #100711;
+    color: white;
+    font-family: 'Georgia', serif;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* INTRO SCREEN */
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: #160817;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+#intro h1 {
+    color: #ffccdd;
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+#startBtn, .surpriseBtn {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4081;
+    color: white;
+    font-size: 17px;
+    cursor: pointer;
+    box-shadow: 0 0 20px #ff4081;
+}
+
+/* CURTAIN STAGE */
+#stage {
+    height: 100vh;
+    min-height: 550px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(#54203b, #100711);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.curtain {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 3;
+    background: repeating-linear-gradient(
+        90deg,
+        #79001e 0px,
+        #a90030 20px,
+        #e00045 40px,
+        #85001f 60px
+    );
+    transition: transform 3s ease-in-out;
+}
+
+.left {
+    left: 0;
+    border-right: 5px solid gold;
+}
+
+.right {
+    right: 0;
+    border-left: 5px solid gold;
+}
+
+.open .left {
+    transform: translateX(-100%);
+}
+
+.open .right {
+    transform: translateX(100%);
+}
+
+.stage-content {
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+}
+
+.stage-content h1 {
+    color: #ffd4e3;
+    font-size: clamp(35px, 8vw, 75px);
+    text-shadow: 0 0 25px #ff4081;
+}
+
+#countdown {
+    font-size: clamp(80px, 18vw, 150px);
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 0 0 30px #ff8bb5;
+}
+
+#age {
+    display: none;
+    font-size: clamp(100px, 22vw, 190px);
+    font-weight: bold;
+    color: white;
+    text-shadow: 0 0 30px pink;
+}
+
+#stageMessage {
+    font-size: 23px;
+    color: #ffd3e5;
+    margin-top: 20px;
+}
+
+/* BALLOONS */
+.balloon {
+    position: fixed;
+    bottom: -120px;
+    width: 45px;
+    height: 60px;
+    border-radius: 50%;
+    z-index: 5;
+    animation: fly 8s linear forwards;
+    pointer-events: none;
+}
+
+.balloon::after {
+    content: "";
+    position: absolute;
+    height: 45px;
+    width: 1px;
+    background: white;
+    top: 58px;
+    left: 22px;
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-120vh) rotate(20deg);
+    }
+}
+
+/* MAIN BIRTHDAY SECTION */
+#birthday {
+    display: none;
+    padding: 65px 15px;
+    background: linear-gradient(135deg, #210c20, #4c1736);
+}
+
+#birthday h1 {
+    color: #ffb5d0;
+    font-size: clamp(35px, 7vw, 65px);
+    margin-bottom: 20px;
+}
+
+#birthday p {
+    font-size: 19px;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 15px auto;
+    color: #ffe5ee;
+}
+
+.cake {
+    font-size: 90px;
+    margin: 25px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-15px); }
+}
+
+/* GALLERY */
+#gallery {
+    padding: 65px 15px;
+    background: #180b19;
+}
+
+.section-title {
+    color: #ff9fc4;
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.gallery-grid {
+    max-width: 1050px;
+    margin: 35px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.photo {
+    background: #391a32;
+    padding: 12px;
+    border-radius: 15px;
+    border: 1px solid #ff8bb5;
+    box-shadow: 0 0 15px #a32c63;
+    transition: .3s;
+}
+
+.photo:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+.photo img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo p {
+    padding: 12px;
+    color: #ffd5e5;
+}
+
+/* MESSAGE */
+#message {
+    padding: 70px 20px;
+    background: linear-gradient(135deg, #4a1639, #160b19);
+}
+
+.message-box {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    border: 2px solid #ff9fc4;
+    border-radius: 20px;
+    box-shadow: 0 0 25px #ff4081;
+}
+
+.message-box p {
+    font-size: 20px;
+    line-height: 1.9;
+    color: #ffe3ed;
+    margin-top: 20px;
+}
+
+/* FINAL SURPRISE */
+#final {
+    display: none;
+    min-height: 100vh;
+    padding: 100px 20px;
+    background: radial-gradient(#651d4c, #100711);
+}
+
+#final h1 {
+    color: #ffb4d0;
+    font-size: clamp(35px, 7vw, 65px);
+    margin: 20px;
+}
+
+#gift {
+    display: none;
+    font-size: 100px;
+    margin: 30px;
+    animation: bounce 1s infinite;
+}
+
+footer {
+    background: #0c060d;
+    color: pink;
+    padding: 25px;
+}
+
+.hidden {
+    display: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>🎀 A Special Surprise 🎀</h1>
+    <p style="margin-bottom:25px;color:#ffd5e5;">
+        Someone special has a birthday!
+    </p>
+    <button id="startBtn" onclick="startSurprise()">
+        Open Your Surprise ❤️
+    </button>
+</div>
+
+<!-- STAGE -->
+<section id="stage">
+
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+
+    <div class="stage-content">
+        <div id="countdown">3</div>
+        <div id="age">5</div>
+
+        <h1 id="stageTitle" style="display:none;">
+            Happy Birthday! 🎂
+        </h1>
+
+        <p id="stageMessage"></p>
+    </div>
+
+</section>
+
+<!-- BIRTHDAY SECTION -->
+<section id="birthday">
+
+    <h1>🎉 Happy Birthday! 🎉</h1>
+
+    <div class="cake">🎂</div>
+
+    <p>
+        Today is a very special day because someone
+        wonderful was born!
+        May your life always be filled with happiness,
+        love, success and beautiful memories.
+    </p>
+
+    <p>Wishing you the most magical birthday ever! 💗</p>
+
+    <button class="surpriseBtn"
+        onclick="document.getElementById('gallery').scrollIntoView()">
+        Explore Memories 📸
+    </button>
+
+</section>
+
+<!-- PHOTO GALLERY -->
+<section id="gallery">
+
+    <h1 class="section-title">Beautiful Memories 💕</h1>
+
+    <p style="color:#ffd5e5;">
+        Every picture tells a beautiful story.
+    </p>
+
+    <div class="gallery-grid">
+
+        <div class="photo">
+            <img src="photo1.png" alt="Memory 1">
+            <p>Beautiful Moments ❤️</p>
+        </div>
+
+        <div class="photo">
+            <img src="image.png" alt="Memory 2">
+            <p>Sweet Memories 🌸</p>
+        </div>
+
+        <div class="photo">
+            <img src="1.png" alt="Memory 3">
+            <p>Special Days ✨</p>
+        </div>
+
+        <div class="photo">
+            <img src="photo3.png" alt="Memory 4">
+            <p>Forever Memories 💗</p>
+        </div>
+
+        <div class="photo">
+            <img src="ad.png" alt="Memory 5">
+            <p>Moments to Remember 🦋</p>
+        </div>
+
+        <div class="photo">
+            <img src="baby.jpg" alt="Memory 6">
+            <p>Lots of Love 🎀</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BIRTHDAY MESSAGE -->
+<section id="message">
+
+    <h1 class="section-title">A Special Message 💌</h1>
+
+    <div class="message-box">
+
+        <h2 style="color:#ffb5d0;">
+            To Someone Special ❤️
+        </h2>
+
+        <p>
+            Happy Birthday! May every new day bring you
+            happiness, endless opportunities and beautiful
+            reasons to smile.
+
+            May all your dreams come true, may you achieve
+            everything your heart desires, and may your life
+            always shine with love and positivity.
+
+            Keep smiling and keep shining because you
+            deserve all the happiness in the world!
+        </p>
+
+        <h2 style="color:#ff9fc4;margin-top:25px;">
+            With Lots of Love! 💕
+        </h2>
+
+    </div>
+
+</section>
+
+<!-- FINAL SURPRISE -->
+<section id="final">
+
+    <h1>One Last Surprise! 🎁</h1>
+
+    <p style="font-size:20px;color:#ffe0ed;">
+        Your special gift is waiting for you.
+    </p>
+
+    <div style="font-size:85px;margin:30px;">
+        🎁
+    </div>
+
+    <button class="surpriseBtn" onclick="openGift()">
+        Open Your Gift 💝
+    </button>
+
+    <div id="gift">
+        💖🌹✨
+        <p style="font-size:22px;">
+            Keep smiling! You are special! ❤️
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    Made with ❤️ for a Special Birthday
+    <br><br>
+    © Birthday Surprise Website
+</footer>
+
+<script>
+
+// START SURPRISE
+function startSurprise() {
+
+    document.getElementById("intro").style.display = "none";
+
+    let count = 3;
+
+    let countdown = document.getElementById("countdown");
+
+    let timer = setInterval(function() {
+
+        count--;
+
+        if(count > 0) {
+            countdown.innerText = count;
+        }
+
+        else {
+
+            clearInterval(timer);
+
+            countdown.style.display = "none";
+
+            document.getElementById("age").style.display = "block";
+
+            document.getElementById("stage").classList.add("open");
+
+            setTimeout(function() {
+
+                document.getElementById("age").style.display = "none";
+
+                document.getElementById("stageTitle").style.display = "block";
+
+                document.getElementById("stageMessage").innerText =
+                    "Wishing you endless happiness! 💗";
+
+                createBalloons();
+
+            }, 3000);
+
+            setTimeout(function() {
+
+                document.getElementById("birthday").style.display = "block";
+
+                document.getElementById("gallery").style.display = "block";
+
+                document.getElementById("message").style.display = "block";
+
+                document.getElementById("final").style.display = "block";
+
+            }, 5000);
+
+        }
+
+    }, 1000);
+
+}
+
+// FLOATING BALLOONS
+function createBalloons() {
+
+    let colors = [
+        "#ff4081",
+        "#ffcc00",
+        "#00d9ff",
+        "#a855f7",
+        "#00ff99",
+        "#ff783e"
+    ];
+
+    for(let i = 0; i < 35; i++) {
+
+        let balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+
+        balloon.style.left = Math.random() * 95 + "vw";
+
+        balloon.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        balloon.style.animationDelay = Math.random() * 5 + "s";
+
+        balloon.style.animationDuration =
+            (6 + Math.random() * 5) + "s";
+
+        document.body.appendChild(balloon);
+
+        setTimeout(function() {
+            balloon.remove();
+        }, 13000);
+
+    }
+
+}
+
+// OPEN FINAL GIFT
+function openGift() {
+
+    document.getElementById("gift").style.display = "block";
+
+    createBalloons();
+
+}
+
+</script>
+
+</body>
+</html>
